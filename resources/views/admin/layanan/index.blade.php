@@ -1,0 +1,62 @@
+@extends('admin.layouts.app')
+
+@section('title', 'Data Layanan')
+
+@section('content')
+    {{-- Referensi template: table.html > "Accented Table" (table table-striped) --}}
+    <div class="container-fluid pt-4 px-4">
+        <div class="row g-4">
+            <div class="col-12">
+                <div class="bg-light rounded h-100 p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h6 class="mb-0">Data Layanan</h6>
+                        <a href="{{ route('layanan.create') }}" class="btn btn-primary btn-sm"><i class="fa fa-plus me-1"></i>Tambah Layanan</a>
+                    </div>
+
+                    @include('admin.partials.alert')
+
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th scope="col">#</th>
+                                    <th scope="col">Nama Layanan</th>
+                                    <th scope="col">Deskripsi</th>
+                                    <th scope="col">Tarif</th>
+                                    <th scope="col">Durasi</th>
+                                    <th scope="col" class="text-end">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @forelse ($items as $row)
+                                    <tr>
+                                    <th scope="row">{{ $items->firstItem() + $loop->index }}</th>
+                                    <td>{{ $row->nama_layanan }}</td>
+                                    <td>{{ \Illuminate\Support\Str::limit($row->deskripsi, 40) }}</td>
+                                    <td>Rp {{ number_format($row->tarif, 0, ',', '.') }}</td>
+                                    <td>{{ $row->durasi_menit }} menit</td>
+                                    <td class="text-end">
+                                        <a href="{{ route('layanan.edit', $row) }}" class="btn btn-sm btn-warning">Edit</a>
+                                        <form action="{{ route('layanan.destroy', $row) }}" method="POST" class="d-inline"
+                                            onsubmit="return confirm('Hapus data layanan ini?')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
+                                        </form>
+                                    </td>
+                                    </tr>
+                                @empty
+                                    <tr>
+                                        <td colspan="6" class="text-center">Belum ada data layanan.</td>
+                                    </tr>
+                                @endforelse
+                            </tbody>
+                        </table>
+                    </div>
+
+                    {{ $items->links() }}
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection
