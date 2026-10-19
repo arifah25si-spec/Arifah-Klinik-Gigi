@@ -1,46 +1,63 @@
-```blade
+
+{{-- start html --}}
 <!DOCTYPE html>
 <html lang="id">
 
 <head>
+    {{-- start meta --}}
     <meta charset="utf-8">
     <title>@yield('title', 'Dashboard') - Klinik Gigi Arifah</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Dashboard Admin Klinik Gigi Arifah">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    {{-- end meta --}}
 
+    {{-- start favicon --}}
     <!-- Favicon -->
     <link href="{{ asset('assets-admin/img/favicon.ico') }}" rel="icon">
+    {{-- end favicon --}}
 
+    {{-- start google fonts --}}
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&display=swap"
           rel="stylesheet">
+    {{-- end google fonts --}}
 
+    {{-- start icons --}}
     <!-- Icons -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css"
           rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css"
           rel="stylesheet">
+    {{-- end icons --}}
 
+    {{-- start css libraries --}}
     <!-- CSS Libraries -->
     <link href="{{ asset('assets-admin/lib/owlcarousel/assets/owl.carousel.min.css') }}"
           rel="stylesheet">
     <link href="{{ asset('assets-admin/lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css') }}"
           rel="stylesheet">
+    {{-- end css libraries --}}
 
+    {{-- start bootstrap --}}
     <!-- Bootstrap -->
     <link href="{{ asset('assets-admin/css/bootstrap.min.css') }}" rel="stylesheet">
+    {{-- end bootstrap --}}
 
+    {{-- start dashmin css --}}
     <!-- Dashmin CSS -->
     <link href="{{ asset('assets-admin/css/style.css') }}" rel="stylesheet">
+    {{-- end dashmin css --}}
 </head>
 
 <body>
 
+{{-- start container --}}
 <div class="container-fluid position-relative bg-white d-flex p-0">
 
+    {{-- start spinner --}}
     <!-- Spinner -->
     <div id="spinner"
          class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50
@@ -51,11 +68,14 @@
             <span class="visually-hidden">Loading...</span>
         </div>
     </div>
+    {{-- end spinner --}}
 
+    {{-- start sidebar --}}
     <!-- SIDEBAR -->
     <div class="sidebar pe-4 pb-3">
         <nav class="navbar bg-light navbar-light">
 
+            {{-- start logo klinik --}}
             <!-- Logo Klinik -->
             <a href="{{ route('dashboard') }}"
                class="navbar-brand mx-4 mb-3">
@@ -64,7 +84,9 @@
                     KLINIK GIGI ARIFAH
                 </h4>
             </a>
+            {{-- end logo klinik --}}
 
+            {{-- start profil admin --}}
             <!-- Profil Admin -->
             <div class="d-flex align-items-center ms-4 mb-4">
                 <div class="position-relative">
@@ -83,7 +105,9 @@
                     <span>Administrator</span>
                 </div>
             </div>
+            {{-- end profil admin --}}
 
+            {{-- start menu sidebar --}}
             <!-- Menu Sidebar -->
             <div class="navbar-nav w-100">
 
@@ -112,14 +136,17 @@
                 </a>
 
             </div>
+            {{-- end menu sidebar --}}
         </nav>
     </div>
     <!-- SIDEBAR END -->
+    {{-- end sidebar --}}
 
-
+    {{-- start content --}}
     <!-- CONTENT -->
     <div class="content">
 
+        {{-- start top navbar --}}
         <!-- TOP NAVBAR -->
         <nav class="navbar navbar-expand bg-light navbar-light sticky-top px-4 py-0">
 
@@ -145,6 +172,7 @@
 
             <div class="navbar-nav align-items-center ms-auto">
 
+                {{-- start notifikasi --}}
                 <!-- Notifikasi -->
                 <div class="nav-item dropdown">
                     <a href="#"
@@ -161,7 +189,9 @@
                         </span>
                     </div>
                 </div>
+                {{-- end notifikasi --}}
 
+                {{-- start profil --}}
                 <!-- Profil -->
                 <div class="nav-item dropdown">
                     <a href="#"
@@ -179,12 +209,14 @@
                         <span class="dropdown-item">Administrator Klinik</span>
                     </div>
                 </div>
+                {{-- end profil --}}
 
             </div>
         </nav>
         <!-- TOP NAVBAR END -->
+        {{-- end top navbar --}}
 
-
+        {{-- start halaman dashboard --}}
         <!-- HALAMAN DASHBOARD -->
         @hasSection('content')
             @yield('content')
@@ -192,6 +224,7 @@
 
             <div class="container-fluid pt-4 px-4">
 
+                {{-- start judul --}}
                 <!-- Judul -->
                 <div class="row mb-4">
                     <div class="col-12">
@@ -201,7 +234,9 @@
                         </p>
                     </div>
                 </div>
+                {{-- end judul --}}
 
+                {{-- start ringkasan --}}
                 <!-- Ringkasan -->
                 <div class="row g-4">
 
@@ -248,7 +283,9 @@
                     </div>
 
                 </div>
+                {{-- end ringkasan --}}
 
+                {{-- start menu pengelolaan --}}
                 <!-- Menu Pengelolaan -->
                 <div class="row g-4 mt-2">
                     <div class="col-12">
@@ -275,13 +312,15 @@
                         </div>
                     </div>
                 </div>
+                {{-- end menu pengelolaan --}}
 
             </div>
 
         @endif
         <!-- HALAMAN DASHBOARD END -->
+        {{-- end halaman dashboard --}}
 
-
+        {{-- start footer --}}
         <!-- FOOTER -->
         <div class="container-fluid pt-4 px-4">
             <div class="bg-light rounded-top p-4">
@@ -300,20 +339,24 @@
             </div>
         </div>
         <!-- FOOTER END -->
+        {{-- end footer --}}
 
     </div>
     <!-- CONTENT END -->
+    {{-- end content --}}
 
-
+    {{-- start back to top --}}
     <!-- Back To Top -->
     <a href="#"
        class="btn btn-lg btn-primary btn-lg-square back-to-top">
         <i class="bi bi-arrow-up"></i>
     </a>
+    {{-- end back to top --}}
 
 </div>
+{{-- end container --}}
 
-
+{{-- start javascript --}}
 <!-- JAVASCRIPT -->
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
@@ -327,7 +370,8 @@
 <script src="{{ asset('assets-admin/lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js') }}"></script>
 
 <script src="{{ asset('assets-admin/js/main.js') }}"></script>
+{{-- end javascript --}}
 
 </body>
 </html>
-```
+{{-- end html --}}

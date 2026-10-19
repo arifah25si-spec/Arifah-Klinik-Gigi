@@ -1,8 +1,10 @@
+
 @extends('admin.layouts.app')
 
 @section('title', 'Data Dokter')
 
 @section('content')
+    {{-- start main content --}}
     {{-- Referensi template: table.html > "Accented Table" (table table-striped) --}}
     <div class="container-fluid pt-4 px-4">
         <div class="row g-4">
@@ -15,8 +17,11 @@
                             </i>Tambah Dokter</a>
                     </div>
 
+                    {{-- start alert --}}
                     @include('admin.partials.alert')
+                    {{-- end alert --}}
 
+                    {{-- start table --}}
                     <div class="table-responsive">
                         <table class="table table-striped">
                             <thead>
@@ -30,6 +35,7 @@
                                 </tr>
                             </thead>
                             <tbody>
+                                {{-- start data dokter --}}
                                 @forelse ($items as $row)
                                     <tr>
                                     <th scope="row">{{ $items->firstItem() + $loop->index }}</th>
@@ -38,6 +44,7 @@
                                     <td>{{ $row->no_str }}</td>
                                     <td>{{ $row->no_hp }}</td>
                                     <td class="text-end">
+                                        {{-- start action --}}
                                         <a href="{{ route('dokter.edit', $row) }}" class="btn btn-sm btn-warning">Edit</a>
                                         <form action="{{ route('dokter.destroy', $row) }}" method="POST" class="d-inline"
                                             onsubmit="return confirm('Hapus data dokter ini?')">
@@ -45,6 +52,7 @@
                                             @method('DELETE')
                                             <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
                                         </form>
+                                        {{-- end action --}}
                                     </td>
                                     </tr>
                                 @empty
@@ -52,13 +60,18 @@
                                         <td colspan="6" class="text-center">Belum ada data dokter.</td>
                                     </tr>
                                 @endforelse
+                                {{-- end data dokter --}}
                             </tbody>
                         </table>
                     </div>
+                    {{-- end table --}}
 
+                    {{-- start pagination --}}
                     {{ $items->links() }}
+                    {{-- end pagination --}}
                 </div>
             </div>
         </div>
     </div>
+    {{-- end main content --}}
 @endsection
