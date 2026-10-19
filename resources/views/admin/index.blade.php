@@ -253,6 +253,20 @@
                             </div>
                         </div>
                     </div>
+                      <div class="col-sm-6 col-xl-4">
+                        <div class="bg-light rounded d-flex align-items-center
+                                    justify-content-between p-4">
+                            <i class="fa fa-user-injured fa-3x text-primary"></i>
+                            <div class="ms-3">
+                                <p class="mb-2">Data User</p>
+                                <a href="{{ route('user.index') }}"
+                                   class="btn btn-sm btn-primary">
+                                    Kelola User
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
 
                     <div class="col-sm-6 col-xl-4">
                         <div class="bg-light rounded d-flex align-items-center
