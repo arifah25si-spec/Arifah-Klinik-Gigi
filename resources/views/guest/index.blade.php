@@ -1,122 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
+@extends('guest.layouts.main')
 
-<head>
-  <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Index - Clinic Bootstrap Template</title>
-  <meta name="description" content="">
-  <meta name="keywords" content="">
+@section('title', 'Home')
+@section('body-class', 'index-page')
 
-  <!-- Favicons -->
-  <link href="assets/img/favicon.png" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
-
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
-    rel="stylesheet">
-
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-
-  <!-- Main CSS File -->
-  <link href="assets/css/main.css" rel="stylesheet">
-
-  <!-- =======================================================
-  * Template Name: Clinic
-  * Template URL: https://bootstrapmade.com/clinic-bootstrap-template/
-  * Updated: Jul 23 2025 with Bootstrap v5.3.7
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
-</head>
-
-<body class="index-page">
-
-  <header id="header" class="header fixed-top">
-
-    <div class="topbar d-flex align-items-center dark-background">
-      <div class="container d-flex justify-content-center justify-content-md-between">
-        <div class="contact-info d-flex align-items-center">
-          <i class="bi bi-envelope d-flex align-items-center"><a
-              href="mailto:contact@example.com">contact@example.com</a></i>
-          <i class="bi bi-phone d-flex align-items-center ms-4"><span>+1 5589 55488 55</span></i>
-        </div>
-        <div class="social-links d-none d-md-flex align-items-center">
-          <a href="#!" class="twitter"><i class="bi bi-twitter-x"></i></a>
-          <a href="#!" class="facebook"><i class="bi bi-facebook"></i></a>
-          <a href="#!" class="instagram"><i class="bi bi-instagram"></i></a>
-          <a href="#!" class="linkedin"><i class="bi bi-linkedin"></i></a>
-        </div>
-      </div>
-    </div><!-- End Top Bar -->
-
-    <div class="branding d-flex align-items-cente">
-
-      <div class="container position-relative d-flex align-items-center justify-content-between">
-        <a href="index.html" class="logo d-flex align-items-center">
-          <!-- Uncomment the line below if you also wish to use an image logo -->
-          <!-- <img src="assets/img/logo.webp" alt=""> -->
-          <h1 class="sitename">Clinic</h1>
-        </a>
-
-        <nav id="navmenu" class="navmenu">
-          <ul>
-            <li><a href="index.html" class="active">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="departments.html">Departments</a></li>
-            <li><a href="services.html">Services</a></li>
-            <li><a href="doctors.html">Doctors</a></li>
-            <li class="dropdown"><a href="#"><span>More Pages</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-            <ul>
-              <li><a href="department-details.html">Department Details</a></li>
-              <li><a href="service-details.html">Service Details</a></li>
-              <li><a href="appointment.html">Appointment</a></li>
-              <li><a href="testimonials.html">Testimonials</a></li>
-              <li><a href="faq.html">Frequently Asked Questions</a></li>
-              <li><a href="gallery.html">Gallery</a></li>
-              <li><a href="terms.html">Terms</a></li>
-              <li><a href="privacy.html">Privacy</a></li>
-              <li><a href="404.html">404</a></li>
-            </ul>
-            </li>
-            <li class="dropdown"><a href="#"><span>Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-              <ul>
-                <li><a href="#">Dropdown 1</a></li>
-                <li class="dropdown"><a href="#"><span>Deep Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-                  <ul>
-                    <li><a href="#">Deep Dropdown 1</a></li>
-                    <li><a href="#">Deep Dropdown 2</a></li>
-                    <li><a href="#">Deep Dropdown 3</a></li>
-                    <li><a href="#">Deep Dropdown 4</a></li>
-                    <li><a href="#">Deep Dropdown 5</a></li>
-                  </ul>
-                </li>
-                <li><a href="#">Dropdown 2</a></li>
-                <li><a href="#">Dropdown 3</a></li>
-                <li><a href="#">Dropdown 4</a></li>
-              </ul>
-            </li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
-          <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
-        </nav>
-
-      </div>
-
-    </div>
-
-  </header>
-
-  <main class="main">
+@section('content')
 
     <!-- Hero Section -->
     <section id="hero" class="hero section">
@@ -169,7 +56,7 @@
               </div>
 
               <div class="hero-actions" data-aos="fade-right" data-aos-delay="600">
-                <a href="appointment.html" class="btn btn-primary">Book Appointment</a>
+                <a href="{{ url('/auth') }}" class="btn btn-primary">Book Appointment</a>
                 <a href="https://www.youtube.com/watch?v=Y7f98aduVJ8" class="btn btn-outline glightbox">
                   <i class="bi bi-play-circle me-2"></i>
                   Watch Our Story
@@ -191,7 +78,7 @@
           <div class="col-lg-6">
             <div class="hero-visual" data-aos="fade-left" data-aos-delay="400">
               <div class="main-image">
-                <img src="assets/img/health/staff-10.webp" alt="Modern Healthcare Facility" class="img-fluid">
+                <img src="{{ asset('assets-guest/img/health/staff-10.webp') }}" alt="Modern Healthcare Facility" class="img-fluid">
                 <div class="floating-card appointment-card">
                   <div class="card-icon">
                     <i class="bi bi-calendar-check"></i>
@@ -265,7 +152,7 @@
               </div>
 
               <div class="cta-section">
-                <a href="about.html" class="btn-primary">Learn More About Us</a>
+                <a href="#!" class="btn-primary">Learn More About Us</a>
               </div>
             </div>
           </div>
@@ -273,7 +160,7 @@
           <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
             <div class="about-visual">
               <div class="main-image">
-                <img src="assets/img/health/facilities-9.webp" alt="Modern medical facility" class="img-fluid">
+                <img src="{{ asset('assets-guest/img/health/facilities-9.webp') }}" alt="Modern medical facility" class="img-fluid">
               </div>
               <div class="floating-card">
                 <div class="card-content">
@@ -326,12 +213,12 @@
                   <span><i class="bi bi-check-circle-fill"></i>24/7 Emergency Cardiac Care</span>
                   <span><i class="bi bi-check-circle-fill"></i>Minimally Invasive Procedures</span>
                 </div>
-                <a href="department-details.html" class="specialty-link">
+                <a href="#!" class="specialty-link">
                   Explore Cardiology <i class="bi bi-arrow-right"></i>
                 </a>
               </div>
               <div class="specialty-visual">
-                <img src="assets/img/health/cardiology-1.webp" alt="Cardiovascular Medicine" class="img-fluid">
+                <img src="{{ asset('assets-guest/img/health/cardiology-1.webp') }}" alt="Cardiovascular Medicine" class="img-fluid">
                 <div class="visual-overlay">
                   <i class="bi bi-heart-pulse"></i>
                 </div>
@@ -352,12 +239,12 @@
                   <span><i class="bi bi-check-circle-fill"></i>Advanced Brain Imaging</span>
                   <span><i class="bi bi-check-circle-fill"></i>Robotic Surgery</span>
                 </div>
-                <a href="department-details.html" class="specialty-link">
+                <a href="#!" class="specialty-link">
                   Explore Neurology <i class="bi bi-arrow-right"></i>
                 </a>
               </div>
               <div class="specialty-visual">
-                <img src="assets/img/health/neurology-4.webp" alt="Neurological Sciences" class="img-fluid">
+                <img src="{{ asset('assets-guest/img/health/neurology-4.webp') }}" alt="Neurological Sciences" class="img-fluid">
                 <div class="visual-overlay">
                   <i class="bi bi-cpu"></i>
                 </div>
@@ -378,7 +265,7 @@
                 <li>Joint Replacement</li>
                 <li>Spine Surgery</li>
               </ul>
-              <a href="department-details.html" class="highlight-cta">Learn More</a>
+              <a href="#!" class="highlight-cta">Learn More</a>
             </div>
           </div><!-- End Department Highlight -->
 
@@ -395,7 +282,7 @@
                 <li>Developmental Pediatrics</li>
                 <li>Pediatric Surgery</li>
               </ul>
-              <a href="department-details.html" class="highlight-cta">Learn More</a>
+              <a href="#!" class="highlight-cta">Learn More</a>
             </div>
           </div><!-- End Department Highlight -->
 
@@ -412,7 +299,7 @@
                 <li>Immunotherapy</li>
                 <li>Radiation Oncology</li>
               </ul>
-              <a href="department-details.html" class="highlight-cta">Learn More</a>
+              <a href="#!" class="highlight-cta">Learn More</a>
             </div>
           </div><!-- End Department Highlight -->
 
@@ -456,7 +343,7 @@
           <div class="col-lg-8" data-aos="fade-right" data-aos-delay="200">
             <div class="featured-service-main">
               <div class="service-image-wrapper">
-                <img src="assets/img/health/consultation-4.webp" alt="Premier Healthcare Services" class="img-fluid"
+                <img src="{{ asset('assets-guest/img/health/consultation-4.webp') }}" alt="Premier Healthcare Services" class="img-fluid"
                   loading="lazy">
                 <div class="service-overlay">
                   <div class="service-badge">
@@ -523,7 +410,7 @@
             <div class="col-lg-3 col-md-6">
               <div class="specialty-card">
                 <div class="specialty-image">
-                  <img src="assets/img/health/maternal-2.webp" alt="Maternal Care" class="img-fluid" loading="lazy">
+                  <img src="{{ asset('assets-guest/img/health/maternal-2.webp') }}" alt="Maternal Care" class="img-fluid" loading="lazy">
                 </div>
                 <div class="specialty-content">
                   <h5>Maternal Care</h5>
@@ -535,7 +422,7 @@
             <div class="col-lg-3 col-md-6">
               <div class="specialty-card">
                 <div class="specialty-image">
-                  <img src="assets/img/health/vaccination-3.webp" alt="Vaccination" class="img-fluid" loading="lazy">
+                  <img src="{{ asset('assets-guest/img/health/vaccination-3.webp') }}" alt="Vaccination" class="img-fluid" loading="lazy">
                 </div>
                 <div class="specialty-content">
                   <h5>Vaccination</h5>
@@ -547,7 +434,7 @@
             <div class="col-lg-3 col-md-6">
               <div class="specialty-card">
                 <div class="specialty-image">
-                  <img src="assets/img/health/emergency-1.webp" alt="Emergency Care" class="img-fluid" loading="lazy">
+                  <img src="{{ asset('assets-guest/img/health/emergency-1.webp') }}" alt="Emergency Care" class="img-fluid" loading="lazy">
                 </div>
                 <div class="specialty-content">
                   <h5>Emergency Care</h5>
@@ -559,7 +446,7 @@
             <div class="col-lg-3 col-md-6">
               <div class="specialty-card">
                 <div class="specialty-image">
-                  <img src="assets/img/health/facilities-6.webp" alt="Advanced Tech" class="img-fluid" loading="lazy">
+                  <img src="{{ asset('assets-guest/img/health/facilities-6.webp') }}" alt="Advanced Tech" class="img-fluid" loading="lazy">
                 </div>
                 <div class="specialty-content">
                   <h5>Advanced Technology</h5>
@@ -592,7 +479,7 @@
               <h3 class="search-title">Find Your Perfect Healthcare Provider</h3>
               <p class="search-subtitle">Search through our comprehensive directory of experienced medical professionals
               </p>
-              <form class="search-form" action="#!" method="#">
+              <form class="search-form" action="#!" method="GET">
                 <div class="search-input-group">
                   <div class="input-wrapper">
                     <i class="bi bi-person"></i>
@@ -624,7 +511,7 @@
           <div class="doctor-profile" data-aos="zoom-in" data-aos-delay="100">
             <div class="profile-header">
               <div class="doctor-avatar">
-                <img src="assets/img/health/staff-2.webp" alt="Dr. Amanda Foster" class="img-fluid">
+                <img src="{{ asset('assets-guest/img/health/staff-2.webp') }}" alt="Dr. Amanda Foster" class="img-fluid">
                 <div class="status-indicator available"></div>
               </div>
               <div class="doctor-details">
@@ -656,7 +543,7 @@
           <div class="doctor-profile" data-aos="zoom-in" data-aos-delay="200">
             <div class="profile-header">
               <div class="doctor-avatar">
-                <img src="assets/img/health/staff-6.webp" alt="Dr. Marcus Johnson" class="img-fluid">
+                <img src="{{ asset('assets-guest/img/health/staff-6.webp') }}" alt="Dr. Marcus Johnson" class="img-fluid">
                 <div class="status-indicator busy"></div>
               </div>
               <div class="doctor-details">
@@ -688,7 +575,7 @@
           <div class="doctor-profile" data-aos="zoom-in" data-aos-delay="300">
             <div class="profile-header">
               <div class="doctor-avatar">
-                <img src="assets/img/health/staff-4.webp" alt="Dr. Rachel Williams" class="img-fluid">
+                <img src="{{ asset('assets-guest/img/health/staff-4.webp') }}" alt="Dr. Rachel Williams" class="img-fluid">
                 <div class="status-indicator available"></div>
               </div>
               <div class="doctor-details">
@@ -720,7 +607,7 @@
           <div class="doctor-profile" data-aos="zoom-in" data-aos-delay="400">
             <div class="profile-header">
               <div class="doctor-avatar">
-                <img src="assets/img/health/staff-8.webp" alt="Dr. David Chen" class="img-fluid">
+                <img src="{{ asset('assets-guest/img/health/staff-8.webp') }}" alt="Dr. David Chen" class="img-fluid">
                 <div class="status-indicator offline"></div>
               </div>
               <div class="doctor-details">
@@ -752,7 +639,7 @@
           <div class="doctor-profile" data-aos="zoom-in" data-aos-delay="500">
             <div class="profile-header">
               <div class="doctor-avatar">
-                <img src="assets/img/health/staff-11.webp" alt="Dr. Victoria Torres" class="img-fluid">
+                <img src="{{ asset('assets-guest/img/health/staff-11.webp') }}" alt="Dr. Victoria Torres" class="img-fluid">
                 <div class="status-indicator available"></div>
               </div>
               <div class="doctor-details">
@@ -784,7 +671,7 @@
           <div class="doctor-profile" data-aos="zoom-in" data-aos-delay="600">
             <div class="profile-header">
               <div class="doctor-avatar">
-                <img src="assets/img/health/staff-14.webp" alt="Dr. Benjamin Lee" class="img-fluid">
+                <img src="{{ asset('assets-guest/img/health/staff-14.webp') }}" alt="Dr. Benjamin Lee" class="img-fluid">
                 <div class="status-indicator available"></div>
               </div>
               <div class="doctor-details">
@@ -816,7 +703,7 @@
         </div>
 
         <div class="text-center mt-5" data-aos="fade-up" data-aos-delay="700">
-          <a href="doctors.html" class="btn-view-all">
+          <a href="#!" class="btn-view-all">
             View All Doctors
             <i class="bi bi-arrow-right"></i>
           </a>
@@ -841,11 +728,11 @@
                   et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.</p>
 
                 <div class="cta-wrapper">
-                  <a href="appointment.html" class="primary-cta">
+                  <a href="{{ url('/auth') }}" class="primary-cta">
                     <span>Schedule Consultation</span>
                     <i class="bi bi-arrow-right"></i>
                   </a>
-                  <a href="services.html" class="secondary-cta">
+                  <a href="#!" class="secondary-cta">
                     <span>Explore Services</span>
                     <i class="bi bi-arrow-right"></i>
                   </a>
@@ -855,7 +742,7 @@
 
             <div class="col-lg-6">
               <div class="image-container" data-aos="fade-left" data-aos-delay="300">
-                <img src="assets/img/health/facilities-9.webp" alt="Medical Excellence" class="img-fluid">
+                <img src="{{ asset('assets-guest/img/health/facilities-9.webp') }}" alt="Medical Excellence" class="img-fluid">
               </div>
             </div>
 
@@ -920,7 +807,7 @@
                   <i class="bi bi-telephone"></i>
                   <span>(555) 123-4567</span>
                 </a>
-                <a href="contact.html" class="contact-link">Find Location</a>
+                <a href="{{ url('/contact') }}" class="contact-link">Find Location</a>
               </div>
             </div>
 
@@ -931,156 +818,4 @@
 
     </section><!-- /Call To Action Section -->
 
-  </main>
-
-  <footer id="footer" class="footer-16 footer position-relative">
-
-    <div class="container">
-
-      <div class="footer-main" data-aos="fade-up" data-aos-delay="100">
-        <div class="row align-items-start">
-
-          <div class="col-lg-5">
-            <div class="brand-section">
-              <a href="index.html" class="logo d-flex align-items-center mb-4">
-                <span class="sitename">Clinic</span>
-              </a>
-              <p class="brand-description">Crafting exceptional digital experiences through thoughtful design and
-                innovative solutions that elevate your brand presence.</p>
-
-              <div class="contact-info mt-5">
-                <div class="contact-item">
-                  <i class="bi bi-geo-alt"></i>
-                  <span>123 Creative Boulevard, Design District, NY 10012</span>
-                </div>
-                <div class="contact-item">
-                  <i class="bi bi-telephone"></i>
-                  <span>+1 (555) 987-6543</span>
-                </div>
-                <div class="contact-item">
-                  <i class="bi bi-envelope"></i>
-                  <span>hello@designstudio.com</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-7">
-            <div class="footer-nav-wrapper">
-              <div class="row">
-
-                <div class="col-6 col-lg-3">
-                  <div class="nav-column">
-                    <h6>Studio</h6>
-                    <nav class="footer-nav">
-                      <a href="#!">Our Story</a>
-                      <a href="#!">Design Process</a>
-                      <a href="#!">Portfolio</a>
-                      <a href="#!">Case Studies</a>
-                      <a href="#!">Awards</a>
-                    </nav>
-                  </div>
-                </div>
-
-                <div class="col-6 col-lg-3">
-                  <div class="nav-column">
-                    <h6>Services</h6>
-                    <nav class="footer-nav">
-                      <a href="#!">Brand Identity</a>
-                      <a href="#!">Web Design</a>
-                      <a href="#!">Mobile Apps</a>
-                      <a href="#!">Digital Strategy</a>
-                      <a href="#!">Consultation</a>
-                    </nav>
-                  </div>
-                </div>
-
-                <div class="col-6 col-lg-3">
-                  <div class="nav-column">
-                    <h6>Resources</h6>
-                    <nav class="footer-nav">
-                      <a href="#!">Design Blog</a>
-                      <a href="#!">Style Guide</a>
-                      <a href="#!">Free Assets</a>
-                      <a href="#!">Tutorials</a>
-                      <a href="#!">Inspiration</a>
-                    </nav>
-                  </div>
-                </div>
-
-                <div class="col-6 col-lg-3">
-                  <div class="nav-column">
-                    <h6>Connect</h6>
-                    <nav class="footer-nav">
-                      <a href="#!">Start Project</a>
-                      <a href="#!">Schedule Call</a>
-                      <a href="#!">Join Newsletter</a>
-                      <a href="#!">Follow Updates</a>
-                      <a href="#!">Partnership</a>
-                    </nav>
-                  </div>
-                </div>
-
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-    </div>
-
-    <div class="footer-bottom">
-      <div class="container">
-        <div class="bottom-content" data-aos="fade-up" data-aos-delay="300">
-          <div class="row align-items-center">
-
-            <div class="col-lg-6">
-              <div class="copyright">
-                <p>© <span class="sitename">Clinic</span>. All rights reserved.</p>
-              </div>
-            </div>
-
-            <div class="col-lg-6">
-              <div class="legal-links">
-                <a href="#!">Privacy Policy</a>
-                <a href="#!">Terms of Service</a>
-                <a href="#!">Cookie Policy</a>
-                <div class="credits">
-                  <!-- All the links in the footer should remain intact. -->
-                  <!-- You can delete the links only if you've purchased the pro version. -->
-                  <!-- Licensing information: https://bootstrapmade.com/license/ -->
-                  <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
-                  Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>. Distributed by <a href="https://themewagon.com" target="_blank">ThemeWagon</a>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </footer>
-
-  <!-- Scroll Top -->
-  <a href="#!" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i
-      class="bi bi-arrow-up-short"></i></a>
-
-  <!-- Preloader -->
-  <div id="preloader"></div>
-
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-
-  <!-- Main JS File -->
-  <script src="assets/js/main.js"></script>
-
-</body>
-
-</html>
+@endsection

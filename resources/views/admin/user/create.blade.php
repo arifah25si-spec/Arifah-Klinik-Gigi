@@ -12,8 +12,8 @@
 
                     @include('admin.partials.alert')
 
-                    <form action="{{ route('pasien.store') }}" method="POST">
-                        @include('admin.pasien._form')
+                    <form action="{{ route('user.store') }}" method="POST">
+                        @include('admin.User._form')
                     </form>
                 </div>
             </div>

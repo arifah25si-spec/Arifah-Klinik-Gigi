@@ -15,7 +15,7 @@ class UserController extends Controller
     {
         $data['dataUser'] = User::all();
 
-        return view('admin.user.index', $data);
+        return view('admin.User.index', $data);
     }
 
     /**
@@ -23,7 +23,7 @@ class UserController extends Controller
      */
     public function create()
     {
-        return view('admin.user.create');
+        return view('admin.User.create');
     }
 
     /**
@@ -64,7 +64,7 @@ class UserController extends Controller
     {
         $data['dataUser'] = User::findOrFail($id);
 
-        return view('admin.user.edit', $data);
+        return view('admin.User.edit', $data);
     }
 
     /**

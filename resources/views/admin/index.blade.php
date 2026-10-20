@@ -135,6 +135,12 @@
                     Data Layanan
                 </a>
 
+                <a href="{{ route('user.index') }}"
+                   class="nav-item nav-link {{ request()->routeIs('user.*') ? 'active' : '' }}">
+                    <i class="fa fa-user me-2"></i>
+                    Data User
+                </a>
+
             </div>
             {{-- end menu sidebar --}}
         </nav>
