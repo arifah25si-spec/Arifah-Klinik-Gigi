@@ -65,6 +65,15 @@
                 Data Layanan
             </a>
 
+            {{-- Kategori Layanan --}}
+            <a href="{{ route('kategori-layanan.index') }}"
+                class="nav-item nav-link
+                {{ request()->routeIs('kategori-layanan.*') ? 'active' : '' }}">
+
+                <i class="fa fa-list me-2"></i>
+                Kategori Layanan
+            </a>
+
         </div>
         {{-- Akhir Menu Navigasi --}}
 

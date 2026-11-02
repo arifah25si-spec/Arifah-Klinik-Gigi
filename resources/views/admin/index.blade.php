@@ -135,11 +135,25 @@
                     Data Layanan
                 </a>
 
+                 <a href="{{ route('kategori-layanan.index') }}"
+                   class="nav-item nav-link {{ request()->routeIs('kategori-layanan.*') ? 'active' : '' }}">
+                    <i class="fa fa-list me-2"></i>
+                    Kategori Layanan
+                </a>
+
+                 <a href="{{ route('jadwal.index') }}"
+                   class="nav-item nav-link {{ request()->routeIs('jadwal.*') ? 'active' : '' }}">
+                    <i class="fa fa-calendar-alt me-2"></i>
+                    Jadwal Praktik
+                </a>
+
                 <a href="{{ route('user.index') }}"
                    class="nav-item nav-link {{ request()->routeIs('user.*') ? 'active' : '' }}">
                     <i class="fa fa-user me-2"></i>
                     Data User
                 </a>
+
+
 
             </div>
             {{-- end menu sidebar --}}
@@ -326,9 +340,20 @@
                             </a>
 
                             <a href="{{ route('layanan.index') }}"
-                               class="btn btn-primary mb-2">
+                               class="btn btn-primary me-2 mb-2">
                                 <i class="fa fa-tooth me-2"></i>Data Layanan
                             </a>
+
+                            <a href="{{ route('kategori-layanan.index') }}"
+                               class="btn btn-primary me-2 mb-2">
+                                <i class="fa fa-list me-2"></i>Kategori Layanan
+                            </a>
+
+                            <a href="{{ route('jadwal.index') }}"
+                               class="btn btn-primary mb-2">
+                                <i class="fa fa-calendar-alt me-2"></i>Jadwal Praktik
+                            </a>
+
                         </div>
                     </div>
                 </div>

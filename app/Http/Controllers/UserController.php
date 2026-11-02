@@ -113,3 +113,4 @@ class UserController extends Controller
             ->with('success', 'Data berhasil dihapus!');
     }
 }
+  

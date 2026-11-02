@@ -26,6 +26,7 @@
                                 <tr>
                                     <th scope="col">#</th>
                                     <th scope="col">Nama Layanan</th>
+                                    <th scope="col">Kategori</th>
                                     <th scope="col">Deskripsi</th>
                                     <th scope="col">Tarif</th>
                                     <th scope="col">Durasi</th>
@@ -38,6 +39,7 @@
                                     <tr>
                                     <th scope="row">{{ $items->firstItem() + $loop->index }}</th>
                                     <td>{{ $row->nama_layanan }}</td>
+                                    <td>{{ $row->kategori->nama ?? '-' }}</td>
                                     <td>{{ \Illuminate\Support\Str::limit($row->deskripsi, 40) }}</td>
                                     <td>Rp {{ number_format($row->tarif, 0, ',', '.') }}</td>
                                     <td>{{ $row->durasi_menit }} menit</td>
@@ -55,7 +57,7 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="6" class="text-center">Belum ada data layanan.</td>
+                                        <td colspan="7" class="text-center">Belum ada data layanan.</td>
                                     </tr>
                                 @endforelse
                                 {{-- end data layanan --}}

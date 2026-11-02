@@ -1,5 +1,21 @@
 @csrf
                 <div class="mb-3">
+                    <label for="kategori_layanan_id" class="form-label">Kategori</label>
+                    <select class="form-select @error('kategori_layanan_id') is-invalid @enderror"
+                        id="kategori_layanan_id" name="kategori_layanan_id">
+                        <option value="">-- Pilih Kategori --</option>
+                        @foreach ($kategoriList as $k)
+                            <option value="{{ $k->id }}"
+                                {{ old('kategori_layanan_id', $layanan->kategori_layanan_id) == $k->id ? 'selected' : '' }}>
+                                {{ $k->nama }}
+                            </option>
+                        @endforeach
+                    </select>
+                    @error('kategori_layanan_id')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                </div>
+                <div class="mb-3">
                     <label for="nama_layanan" class="form-label">Nama Layanan</label>
                     <input type="text" class="form-control @error('nama_layanan') is-invalid @enderror" id="nama_layanan" name="nama_layanan"
                         value="{{ old('nama_layanan', $layanan->nama_layanan) }}">

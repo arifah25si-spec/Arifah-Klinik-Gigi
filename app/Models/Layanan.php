@@ -8,5 +8,10 @@ class Layanan extends Model
 {
     protected $table = 'layanan';
 
-    protected $fillable = ['nama_layanan', 'deskripsi', 'tarif', 'durasi_menit'];
+    protected $fillable = ['kategori_layanan_id', 'nama_layanan', 'deskripsi', 'tarif', 'durasi_menit'];
+
+    public function kategori()
+    {
+        return $this->belongsTo(KategoriLayanan::class, 'kategori_layanan_id');
+    }
 }
