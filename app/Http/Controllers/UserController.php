@@ -23,7 +23,9 @@ class UserController extends Controller
      */
     public function create()
     {
-        return view('admin.User.create');
+        $data['user'] = new User();
+
+        return view('admin.user.create', $data);
     }
 
     /**
@@ -33,9 +35,10 @@ class UserController extends Controller
     {
         // Validasi input user
         $data = $request->validate([
-            'name' => 'required|string|max:100',
-            'email' => 'required|email|unique:users,email',
+            'name'     => 'required|string|max:100',
+            'email'    => 'required|email|unique:users,email',
             'password' => 'required|string|min:8|confirmed',
+            'role'     => 'required|in:admin,pasien', // Role wajib dan hanya boleh admin / pasien
         ]);
 
         // Enkripsi password
@@ -62,9 +65,9 @@ class UserController extends Controller
      */
     public function edit(string $id)
     {
-        $data['dataUser'] = User::findOrFail($id);
+        $data['user'] = User::findOrFail($id);
 
-        return view('admin.User.edit', $data);
+        return view('admin.user.edit', $data);
     }
 
     /**
@@ -76,21 +79,22 @@ class UserController extends Controller
 
         // Validasi input user
         $data = $request->validate([
-            'name' => 'required|string|max:100',
-            'email' => [
+            'name'     => 'required|string|max:100',
+            'email'    => [
                 'required',
                 'email',
                 Rule::unique('users', 'email')->ignore($user->id),
             ],
             'password' => 'nullable|string|min:8|confirmed',
+            'role'     => 'required|in:admin,pasien', // Role wajib dan hanya boleh admin / pasien
         ]);
 
         // Perbarui nama dan email
-        $user->name = $data['name'];
+        $user->name  = $data['name'];
         $user->email = $data['email'];
 
         // Perbarui password jika diisi
-        if (!empty($data['password'])) {
+        if (! empty($data['password'])) {
             $user->password = Hash::make($data['password']);
         }
 
@@ -113,4 +117,3 @@ class UserController extends Controller
             ->with('success', 'Data berhasil dihapus!');
     }
 }
-  

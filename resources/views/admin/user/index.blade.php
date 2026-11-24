@@ -23,6 +23,8 @@
                             <th>No.</th>
                             <th>Nama</th>
                             <th>Email</th>
+                            <th>Password</th>
+                            <th>Role</th>
                             <th>Aksi</th>
                         </tr>
                     </thead>
@@ -32,14 +34,14 @@
                                 <td>{{ $loop->iteration }}</td>
                                 <td>{{ $user->name }}</td>
                                 <td>{{ $user->email }}</td>
+                                <td>{{ \Illuminate\Support\Str::limit($user->password, 20) }}</td>
+                                <td>{{ ucfirst($user->role) }}</td>
                                 <td>
-                                    <a href="{{ route('user.edit', $user->id) }}"
-                                        class="btn btn-warning btn-sm">
+                                    <a href="{{ route('user.edit', $user->id) }}" class="btn btn-warning btn-sm">
                                         Edit
                                     </a>
 
-                                    <form action="{{ route('user.destroy', $user->id) }}"
-                                        method="POST" class="d-inline"
+                                    <form action="{{ route('user.destroy', $user->id) }}" method="POST" class="d-inline"
                                         onsubmit="return confirm('Yakin ingin menghapus user ini?')">
                                         @csrf
                                         @method('DELETE')

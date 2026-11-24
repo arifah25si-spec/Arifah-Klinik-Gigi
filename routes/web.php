@@ -11,28 +11,41 @@ use App\Http\Controllers\PasienController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
-// Guest Routes (Soal 1)
+// Guest Routes
 Route::get('/', [GuestController::class, 'index'])->name('home');
 
 Route::get('/contact', function () {
     return view('guest.contact');
 })->name('contact');
 
-// Login (Soal 2)
+// Login
 Route::get('/auth', [AuthController::class, 'index'])->name('login');
 Route::post('/auth', [AuthController::class, 'login'])->name('login.process');
 
-// Admin
-Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+// Register (khusus Pasien)
+Route::get('/register', [AuthController::class, 'registerForm'])->name('register');
+Route::post('/register', [AuthController::class, 'register'])->name('register.process');
 
-// CRUD 3 tabel master (tanpa relasi)
-Route::resource('pasien', PasienController::class)->except('show');
-Route::resource('dokter', DokterController::class)->except('show');
-Route::resource('layanan', LayananController::class)->except('show');
-Route::resource('user', UserController::class);
+// Lupa Password
+Route::get('/lupa-password', [AuthController::class, 'forgotPasswordForm'])->name('password.request');
+Route::post('/lupa-password', [AuthController::class, 'resetPassword'])->name('password.update');
 
-// CRUD baru: Kategori Layanan (Eloquent)
-Route::resource('kategori-layanan', KategoriLayananController::class)->except('show');
+// Logout (harus sudah login)
+Route::post('/logout', [AuthController::class, 'logout'])
+    ->middleware('checkislogin')
+    ->name('logout');
 
-// CRUD baru: Jadwal Praktik (Query Builder)
-Route::resource('jadwal', JadwalController::class)->except('show');
+// Halaman yang wajib login
+Route::middleware('checkislogin')->group(function () {
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    // Khusus Admin
+    Route::middleware('checkrole:admin')->group(function () {
+        Route::resource('pasien', PasienController::class)->except('show');
+        Route::resource('dokter', DokterController::class)->except('show');
+        Route::resource('layanan', LayananController::class)->except('show');
+        Route::resource('user', UserController::class);
+        Route::resource('kategori-layanan', KategoriLayananController::class)->except('show');
+        Route::resource('jadwal', JadwalController::class)->except('show');
+    });
+});
