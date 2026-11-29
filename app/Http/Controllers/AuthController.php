@@ -1,10 +1,12 @@
 <?php
-
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use GuzzleHttp\Client;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
+use Laravel\Socialite\Facades\Socialite;
 
 class AuthController extends Controller
 {
@@ -47,6 +49,7 @@ class AuthController extends Controller
         }
         return view('auth.register');
     }
+
     public function register(Request $request)
     {
         $data = $request->validate([
@@ -76,6 +79,7 @@ class AuthController extends Controller
         }
         return view('auth.forgot-password');
     }
+
     public function resetPassword(Request $request)
     {
         $data = $request->validate([
@@ -84,7 +88,7 @@ class AuthController extends Controller
         ], [
             'email.exists' => 'Email tidak terdaftar.',
         ]);
-        $user = User::where('email', $data['email'])->first();
+        $user           = User::where('email', $data['email'])->first();
         $user->password = $data['password']; // otomatis di-hash oleh model
         $user->save();
         return redirect()->route('login')
@@ -98,4 +102,35 @@ class AuthController extends Controller
         $request->session()->regenerateToken();
         return redirect()->route('login');
     }
+
+    public function redirectToGoogle()
+    {
+        return Socialite::driver('google')->redirect();
+    }
+
+    public function handleGoogleCallback(Request $request)
+    {
+        $googleUser = Socialite::driver('google')
+            ->setHttpClient(new Client(['verify' => false]))
+            ->stateless()
+            ->user();
+
+        // Cari user di database berdasarkan email Google, jika belum ada maka buat akun pasien baru
+        $user = User::firstOrCreate(
+            ['email' => $googleUser->email],
+            [
+                'name'     => $googleUser->name,
+                'password' => Str::random(16), // otomatis di-hash oleh model User
+                'role'     => 'pasien',
+            ]
+        );
+
+        Auth::login($user);
+        $request->session()->regenerate();
+        session(['last_login' => now()]);
+
+        return redirect()->intended(route('dashboard'))
+            ->with('success', 'Login dengan Google berhasil!');
+    }
 }
+

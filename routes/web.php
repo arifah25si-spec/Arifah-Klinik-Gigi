@@ -22,6 +22,10 @@ Route::get('/contact', function () {
 Route::get('/auth', [AuthController::class, 'index'])->name('login');
 Route::post('/auth', [AuthController::class, 'login'])->name('login.process');
 
+// Login dengan Google (Harus di luar middleware checkislogin)
+Route::get('/auth/redirect-google', [AuthController::class, 'redirectToGoogle'])->name('redirect.google');
+Route::get('/google/callback', [AuthController::class, 'handleGoogleCallback'])->name('google.callback');
+
 // Register (khusus Pasien)
 Route::get('/register', [AuthController::class, 'registerForm'])->name('register');
 Route::post('/register', [AuthController::class, 'register'])->name('register.process');

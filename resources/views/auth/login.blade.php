@@ -34,8 +34,8 @@
                 <label for="password">Your Password</label>
                 <div class="input-group">
                     <span class="input-group-text">*</span>
-                    <input type="password" name="password" placeholder="Password" class="form-control"
-                        id="password" autocomplete="current-password" required>
+                    <input type="password" name="password" placeholder="Password" class="form-control" id="password"
+                        autocomplete="current-password" required>
                 </div>
             </div>
 
@@ -49,7 +49,8 @@
             </div>
 
             <div class="d-grid">
-                <button type="submit" class="btn btn-primary">Sign in</button>
+                <button type="submit" class="btn btn-primary">Login</button>
+                <a href="{{ route('redirect.google') }}" class="btn btn-secondary w-100 mt-2"> Login with Google </a>
             </div>
         </form>
 
