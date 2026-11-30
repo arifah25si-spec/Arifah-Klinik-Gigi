@@ -2,6 +2,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Notifications\WelcomeUser;
 use GuzzleHttp\Client;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -64,6 +65,10 @@ class AuthController extends Controller
             'password' => $data['password'], // otomatis di-hash oleh model
             'role'     => 'pasien',
         ]);
+
+        // Kirim notifikasi email selamat datang
+        $user->notify(new WelcomeUser());
+
         // Langsung login setelah daftar
         Auth::login($user);
         $request->session()->regenerate();
@@ -124,6 +129,11 @@ class AuthController extends Controller
                 'role'     => 'pasien',
             ]
         );
+
+        // Kirim notifikasi jika akun baru saja dibuat lewat Google
+        if ($user->wasRecentlyCreated) {
+            $user->notify(new WelcomeUser());
+        }
 
         Auth::login($user);
         $request->session()->regenerate();
