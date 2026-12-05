@@ -1,6 +1,6 @@
 @extends('guest.layouts.main')
 
-@section('title', 'Home')
+@section('title', 'Beranda')
 @section('body-class', 'index-page')
 
 @section('content')
@@ -16,50 +16,52 @@
               <div class="trust-badges mb-4" data-aos="fade-right" data-aos-delay="200">
                 <div class="badge-item">
                   <i class="bi bi-shield-check"></i>
-                  <span>Accredited</span>
+                  <span>Alat Steril</span>
                 </div>
                 <div class="badge-item">
-                  <i class="bi bi-clock"></i>
-                  <span>24/7 Emergency</span>
+                  <i class="bi bi-emoji-smile"></i>
+                  <span>Ramah Anak</span>
                 </div>
                 <div class="badge-item">
-                  <i class="bi bi-star-fill"></i>
-                  <span>4.9/5 Rating</span>
+                  <i class="bi bi-calendar-check"></i>
+                  <span>Janji Temu Online</span>
                 </div>
               </div>
 
               <h1 data-aos="fade-right" data-aos-delay="300">
-                Excellence in <span class="highlight">Healthcare</span> With Compassionate Care
+                Senyum Sehat Bersama <span class="highlight">Ari Dental Care</span>
               </h1>
 
               <p class="hero-description" data-aos="fade-right" data-aos-delay="400">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et
-                dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.
+                Klinik Gigi Ari Dental Care hadir untuk menjaga kesehatan gigi dan mulut Anda sekeluarga.
+                Dari pemeriksaan rutin hingga perawatan lanjutan, kami menangani setiap pasien dengan
+                teliti, nyaman, dan penuh perhatian.
               </p>
 
+              {{-- UBAH ANGKA DI BAWAH SESUAI DATA KLINIK ANDA --}}
               <div class="hero-stats mb-4" data-aos="fade-right" data-aos-delay="500">
                 <div class="stat-item">
-                  <h3><span data-purecounter-start="0" data-purecounter-end="15" data-purecounter-duration="2"
+                  <h3><span data-purecounter-start="0" data-purecounter-end="5" data-purecounter-duration="2"
                       class="purecounter"></span>+</h3>
-                  <p>Years Experience</p>
+                  <p>Tahun Pengalaman</p>
                 </div>
                 <div class="stat-item">
-                  <h3><span data-purecounter-start="0" data-purecounter-end="5000" data-purecounter-duration="2"
+                  <h3><span data-purecounter-start="0" data-purecounter-end="1000" data-purecounter-duration="2"
                       class="purecounter"></span>+</h3>
-                  <p>Patients Treated</p>
+                  <p>Pasien Dilayani</p>
                 </div>
                 <div class="stat-item">
-                  <h3><span data-purecounter-start="0" data-purecounter-end="50" data-purecounter-duration="2"
+                  <h3><span data-purecounter-start="0" data-purecounter-end="5" data-purecounter-duration="2"
                       class="purecounter"></span>+</h3>
-                  <p>Medical Experts</p>
+                  <p>Dokter Gigi</p>
                 </div>
               </div>
 
               <div class="hero-actions" data-aos="fade-right" data-aos-delay="600">
-                <a href="{{ url('/auth') }}" class="btn btn-primary">Book Appointment</a>
-                <a href="https://www.youtube.com/watch?v=Y7f98aduVJ8" class="btn btn-outline glightbox">
-                  <i class="bi bi-play-circle me-2"></i>
-                  Watch Our Story
+                <a href="{{ url('/auth') }}" class="btn btn-primary">Buat Janji Temu</a>
+                <a href="#featured-departments" class="btn btn-outline">
+                  <i class="bi bi-grid me-2"></i>
+                  Lihat Layanan
                 </a>
               </div>
 
@@ -68,8 +70,9 @@
                   <i class="bi bi-telephone-fill"></i>
                 </div>
                 <div class="emergency-info">
-                  <small>Emergency Hotline</small>
-                  <strong>+1 (555) 911-2468</strong>
+                  <small>Hubungi Kami</small>
+                  {{-- GANTI DENGAN NOMOR TELEPON KLINIK --}}
+                  <strong>0812-XXXX-XXXX</strong>
                 </div>
               </div>
             </div>
@@ -78,28 +81,25 @@
           <div class="col-lg-6">
             <div class="hero-visual" data-aos="fade-left" data-aos-delay="400">
               <div class="main-image">
-                <img src="{{ asset('assets-guest/img/health/staff-10.webp') }}" alt="Modern Healthcare Facility" class="img-fluid">
+                {{-- Foto bawaan template. Ganti dengan foto klinik Anda sendiri bila ada. --}}
+                <img src="{{ asset('assets-guest/img/health/staff-10.webp') }}" alt="Tim Klinik Gigi Ari Dental Care" class="img-fluid">
                 <div class="floating-card appointment-card">
                   <div class="card-icon">
                     <i class="bi bi-calendar-check"></i>
                   </div>
                   <div class="card-content">
-                    <h6>Next Available</h6>
-                    <p>Today 2:30 PM</p>
-                    <small>Dr. Sarah Johnson</small>
+                    <h6>Jadwal Praktik</h6>
+                    <p>Cek jadwal dokter</p>
+                    <small>Lihat di bagian bawah halaman</small>
                   </div>
                 </div>
                 <div class="floating-card rating-card">
                   <div class="card-content">
                     <div class="rating-stars">
-                      <i class="bi bi-star-fill"></i>
-                      <i class="bi bi-star-fill"></i>
-                      <i class="bi bi-star-fill"></i>
-                      <i class="bi bi-star-fill"></i>
-                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-heart-fill"></i>
                     </div>
-                    <h6>4.9/5</h6>
-                    <small>1,234 Reviews</small>
+                    <h6>Ari Dental Care</h6>
+                    <small>Perawatan gigi keluarga</small>
                   </div>
                 </div>
               </div>
@@ -124,35 +124,35 @@
         <div class="row align-items-center">
           <div class="col-lg-6 mb-5 mb-lg-0" data-aos="fade-right" data-aos-delay="200">
             <div class="about-content">
-              <h2 class="section-heading">Compassionate Care, Advanced Medicine</h2>
-              <p class="lead-text">For over two decades, we've been dedicated to providing exceptional healthcare that
-                combines cutting-edge medical technology with the personal touch our patients deserve.</p>
+              <h2 class="section-heading">Perawatan Gigi yang Nyaman dan Terpercaya</h2>
+              <p class="lead-text">Di Klinik Gigi Ari Dental Care, kami percaya bahwa pergi ke dokter gigi tidak
+                harus menakutkan. Kami menggabungkan peralatan yang bersih dan memadai dengan pelayanan yang ramah.</p>
 
-              <p>Our multidisciplinary team of specialists works collaboratively to ensure every patient receives
-                comprehensive care tailored to their unique needs. From preventive services to complex procedures, we
-                maintain the highest standards of medical excellence while fostering an environment of trust and
-                healing.</p>
+              <p>Setiap pasien mendapatkan pemeriksaan menyeluruh dan rencana perawatan yang disesuaikan dengan
+                kondisi gigi masing-masing. Mulai dari pencegahan, perawatan estetika, hingga tindakan lanjutan,
+                semuanya kami tangani dengan penuh ketelitian.</p>
 
+              {{-- UBAH ANGKA DI BAWAH SESUAI DATA KLINIK ANDA --}}
               <div class="stats-grid">
                 <div class="stat-item">
-                  <div class="stat-number purecounter" data-purecounter-start="0" data-purecounter-end="15000"
+                  <div class="stat-number purecounter" data-purecounter-start="0" data-purecounter-end="1000"
                     data-purecounter-duration="1"></div>
-                  <div class="stat-label">Patients Served</div>
+                  <div class="stat-label">Pasien Dilayani</div>
                 </div>
                 <div class="stat-item">
-                  <div class="stat-number purecounter" data-purecounter-start="0" data-purecounter-end="25"
+                  <div class="stat-number purecounter" data-purecounter-start="0" data-purecounter-end="5"
                     data-purecounter-duration="1"></div>
-                  <div class="stat-label">Years of Excellence</div>
+                  <div class="stat-label">Tahun Pengalaman</div>
                 </div>
                 <div class="stat-item">
-                  <div class="stat-number purecounter" data-purecounter-start="0" data-purecounter-end="50"
+                  <div class="stat-number purecounter" data-purecounter-start="0" data-purecounter-end="5"
                     data-purecounter-duration="1"></div>
-                  <div class="stat-label">Medical Specialists</div>
+                  <div class="stat-label">Dokter Gigi</div>
                 </div>
               </div>
 
               <div class="cta-section">
-                <a href="#!" class="btn-primary">Learn More About Us</a>
+                <a href="{{ url('/contact') }}" class="btn-primary">Hubungi Kami</a>
               </div>
             </div>
           </div>
@@ -160,23 +160,23 @@
           <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
             <div class="about-visual">
               <div class="main-image">
-                <img src="{{ asset('assets-guest/img/health/facilities-9.webp') }}" alt="Modern medical facility" class="img-fluid">
+                <img src="{{ asset('assets-guest/img/health/facilities-9.webp') }}" alt="Ruang perawatan klinik gigi" class="img-fluid">
               </div>
               <div class="floating-card">
                 <div class="card-content">
                   <div class="icon">
-                    <i class="bi bi-heart-pulse"></i>
+                    <i class="bi bi-emoji-smile"></i>
                   </div>
                   <div class="card-text">
-                    <h4>24/7 Emergency Care</h4>
-                    <p>Always here when you need us most</p>
+                    <h4>Pelayanan Ramah</h4>
+                    <p>Nyaman untuk anak hingga dewasa</p>
                   </div>
                 </div>
               </div>
               <div class="experience-badge">
                 <div class="badge-content">
-                  <span class="years">25+</span>
-                  <span class="text">Years of Trusted Care</span>
+                  <span class="years">5+</span>
+                  <span class="text">Tahun Melayani Senyum Anda</span>
                 </div>
               </div>
             </div>
@@ -187,13 +187,13 @@
 
     </section><!-- /Home About Section -->
 
-    <!-- Featured Departments Section -->
+    <!-- Layanan Unggulan Section -->
     <section id="featured-departments" class="featured-departments section">
 
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
-        <h2>Featured Departments</h2>
-        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
+        <h2>Layanan Unggulan</h2>
+        <p>Perawatan gigi dan mulut lengkap untuk seluruh anggota keluarga</p>
       </div><!-- End Section Title -->
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
@@ -204,23 +204,23 @@
             <div class="specialty-card">
               <div class="specialty-content">
                 <div class="specialty-meta">
-                  <span class="specialty-label">Specialized Care</span>
+                  <span class="specialty-label">Perawatan Dasar</span>
                 </div>
-                <h3>Cardiovascular Medicine</h3>
-                <p>Advanced diagnostic imaging and interventional procedures for comprehensive heart health management
-                  with personalized treatment protocols.</p>
+                <h3>Pemeriksaan &amp; Pembersihan Karang Gigi</h3>
+                <p>Pemeriksaan rutin dan scaling untuk mencegah gigi berlubang, radang gusi, dan bau mulut
+                  sebelum menjadi masalah yang lebih besar.</p>
                 <div class="specialty-features">
-                  <span><i class="bi bi-check-circle-fill"></i>24/7 Emergency Cardiac Care</span>
-                  <span><i class="bi bi-check-circle-fill"></i>Minimally Invasive Procedures</span>
+                  <span><i class="bi bi-check-circle-fill"></i>Pemeriksaan menyeluruh</span>
+                  <span><i class="bi bi-check-circle-fill"></i>Pembersihan karang gigi</span>
                 </div>
-                <a href="#!" class="specialty-link">
-                  Explore Cardiology <i class="bi bi-arrow-right"></i>
+                <a href="{{ url('/auth') }}" class="specialty-link">
+                  Buat Janji Temu <i class="bi bi-arrow-right"></i>
                 </a>
               </div>
               <div class="specialty-visual">
-                <img src="{{ asset('assets-guest/img/health/cardiology-1.webp') }}" alt="Cardiovascular Medicine" class="img-fluid">
+                <img src="{{ asset('assets-guest/img/health/cardiology-1.webp') }}" alt="Pemeriksaan dan pembersihan karang gigi" class="img-fluid">
                 <div class="visual-overlay">
-                  <i class="bi bi-heart-pulse"></i>
+                  <i class="bi bi-search-heart"></i>
                 </div>
               </div>
             </div>
@@ -230,23 +230,23 @@
             <div class="specialty-card">
               <div class="specialty-content">
                 <div class="specialty-meta">
-                  <span class="specialty-label">Expert Care</span>
+                  <span class="specialty-label">Perawatan Estetika</span>
                 </div>
-                <h3>Neurological Sciences</h3>
-                <p>Cutting-edge neuroimaging and neurosurgical expertise for complex brain and spinal cord conditions
-                  with innovative treatment approaches.</p>
+                <h3>Pemutihan &amp; Kawat Gigi</h3>
+                <p>Wujudkan senyum yang lebih rapi dan cerah melalui perawatan estetika yang aman dan
+                  disesuaikan dengan kebutuhan Anda.</p>
                 <div class="specialty-features">
-                  <span><i class="bi bi-check-circle-fill"></i>Advanced Brain Imaging</span>
-                  <span><i class="bi bi-check-circle-fill"></i>Robotic Surgery</span>
+                  <span><i class="bi bi-check-circle-fill"></i>Pemutihan gigi (bleaching)</span>
+                  <span><i class="bi bi-check-circle-fill"></i>Perawatan ortodonti</span>
                 </div>
-                <a href="#!" class="specialty-link">
-                  Explore Neurology <i class="bi bi-arrow-right"></i>
+                <a href="{{ url('/auth') }}" class="specialty-link">
+                  Buat Janji Temu <i class="bi bi-arrow-right"></i>
                 </a>
               </div>
               <div class="specialty-visual">
-                <img src="{{ asset('assets-guest/img/health/neurology-4.webp') }}" alt="Neurological Sciences" class="img-fluid">
+                <img src="{{ asset('assets-guest/img/health/neurology-4.webp') }}" alt="Pemutihan gigi dan kawat gigi" class="img-fluid">
                 <div class="visual-overlay">
-                  <i class="bi bi-cpu"></i>
+                  <i class="bi bi-stars"></i>
                 </div>
               </div>
             </div>
@@ -257,15 +257,14 @@
               <div class="highlight-icon">
                 <i class="bi bi-shield-plus"></i>
               </div>
-              <h4>Orthopedic Surgery</h4>
-              <p>Comprehensive musculoskeletal care utilizing advanced arthroscopic techniques and joint replacement
-                procedures.</p>
+              <h4>Tambal &amp; Perawatan Saluran Akar</h4>
+              <p>Menangani gigi berlubang dan gigi sakit agar fungsi kunyah kembali normal.</p>
               <ul class="highlight-list">
-                <li>Sports Medicine</li>
-                <li>Joint Replacement</li>
-                <li>Spine Surgery</li>
+                <li>Tambal gigi</li>
+                <li>Perawatan saluran akar</li>
+                <li>Cabut gigi</li>
               </ul>
-              <a href="#!" class="highlight-cta">Learn More</a>
+              <a href="{{ url('/auth') }}" class="highlight-cta">Buat Janji</a>
             </div>
           </div><!-- End Department Highlight -->
 
@@ -274,32 +273,30 @@
               <div class="highlight-icon">
                 <i class="bi bi-people"></i>
               </div>
-              <h4>Pediatric Care</h4>
-              <p>Child-centered healthcare services from newborn to adolescence with family-focused treatment
-                approaches.</p>
+              <h4>Gigi Anak</h4>
+              <p>Perawatan gigi untuk si kecil dengan pendekatan yang lembut dan menyenangkan.</p>
               <ul class="highlight-list">
-                <li>Neonatal Intensive Care</li>
-                <li>Developmental Pediatrics</li>
-                <li>Pediatric Surgery</li>
+                <li>Pemeriksaan gigi anak</li>
+                <li>Fluoride &amp; sealant</li>
+                <li>Edukasi sikat gigi</li>
               </ul>
-              <a href="#!" class="highlight-cta">Learn More</a>
+              <a href="{{ url('/auth') }}" class="highlight-cta">Buat Janji</a>
             </div>
           </div><!-- End Department Highlight -->
 
           <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
             <div class="department-highlight">
               <div class="highlight-icon">
-                <i class="bi bi-activity"></i>
+                <i class="bi bi-tools"></i>
               </div>
-              <h4>Cancer Treatment</h4>
-              <p>Multidisciplinary oncology program offering personalized cancer care with latest therapeutic
-                innovations.</p>
+              <h4>Gigi Tiruan</h4>
+              <p>Penggantian gigi yang hilang agar senyum dan fungsi kunyah kembali optimal.</p>
               <ul class="highlight-list">
-                <li>Precision Medicine</li>
-                <li>Immunotherapy</li>
-                <li>Radiation Oncology</li>
+                <li>Gigi tiruan sebagian</li>
+                <li>Gigi tiruan lengkap</li>
+                <li>Mahkota &amp; jembatan gigi</li>
               </ul>
-              <a href="#!" class="highlight-cta">Learn More</a>
+              <a href="{{ url('/auth') }}" class="highlight-cta">Buat Janji</a>
             </div>
           </div><!-- End Department Highlight -->
 
@@ -309,15 +306,16 @@
           <div class="row align-items-center">
             <div class="col-lg-8">
               <div class="emergency-content">
-                <h3>Emergency Services Available 24/7</h3>
-                <p>Our emergency department is equipped with state-of-the-art technology and staffed by board-certified
-                  emergency physicians ready to provide immediate care.</p>
+                <h3>Sakit Gigi? Jangan Ditunda</h3>
+                <p>Hubungi kami untuk konsultasi dan buat janji temu agar keluhan gigi Anda segera
+                  ditangani oleh dokter gigi kami.</p>
               </div>
             </div>
             <div class="col-lg-4 text-lg-end">
-              <a href="tel:+15551234567" class="emergency-btn">
+              {{-- GANTI DENGAN NOMOR TELEPON KLINIK --}}
+              <a href="tel:+620000000000" class="emergency-btn">
                 <i class="bi bi-telephone-fill"></i>
-                Call Emergency: (555) 123-4567
+                Hubungi: 0812-XXXX-XXXX
               </a>
             </div>
           </div>
@@ -325,7 +323,7 @@
 
       </div>
 
-    </section><!-- /Featured Departments Section -->
+    </section><!-- /Layanan Unggulan Section -->
 
     {{-- PARTIAL: layanan per kategori (Eloquent) --}}
     @include('guest.partials.layanan', ['kategori' => $kategori])
@@ -343,17 +341,17 @@
 
             <div class="col-lg-6">
               <div class="content-wrapper" data-aos="fade-up" data-aos-delay="200">
-                <h1>Excellence in Medical Care, Every Day</h1>
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore
-                  et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.</p>
+                <h1>Rawat Gigi Anda, Mulai dari Hari Ini</h1>
+                <p>Pemeriksaan rutin setiap enam bulan membantu menjaga gigi tetap sehat dan mencegah perawatan
+                  yang lebih rumit dan mahal. Buat janji temu Anda sekarang bersama Klinik Gigi Ari Dental Care.</p>
 
                 <div class="cta-wrapper">
                   <a href="{{ url('/auth') }}" class="primary-cta">
-                    <span>Schedule Consultation</span>
+                    <span>Jadwalkan Konsultasi</span>
                     <i class="bi bi-arrow-right"></i>
                   </a>
-                  <a href="#!" class="secondary-cta">
-                    <span>Explore Services</span>
+                  <a href="#featured-departments" class="secondary-cta">
+                    <span>Lihat Layanan</span>
                     <i class="bi bi-arrow-right"></i>
                   </a>
                 </div>
@@ -362,7 +360,7 @@
 
             <div class="col-lg-6">
               <div class="image-container" data-aos="fade-left" data-aos-delay="300">
-                <img src="{{ asset('assets-guest/img/health/facilities-9.webp') }}" alt="Medical Excellence" class="img-fluid">
+                <img src="{{ asset('assets-guest/img/health/facilities-9.webp') }}" alt="Klinik Gigi Ari Dental Care" class="img-fluid">
               </div>
             </div>
 
@@ -378,20 +376,18 @@
                 <div class="feature-icon">
                   <i class="bi bi-shield-check"></i>
                 </div>
-                <h3>Advanced Technology</h3>
-                <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est
-                  laborum.</p>
+                <h3>Higienis &amp; Steril</h3>
+                <p>Peralatan dijaga kebersihannya agar setiap perawatan berjalan aman dan nyaman.</p>
               </div>
             </div>
 
             <div class="col-lg-4">
               <div class="feature-block" data-aos="fade-up" data-aos-delay="300">
                 <div class="feature-icon">
-                  <i class="bi bi-clock"></i>
+                  <i class="bi bi-calendar-check"></i>
                 </div>
-                <h3>24/7 Availability</h3>
-                <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur
-                  excepteur.</p>
+                <h3>Janji Temu Mudah</h3>
+                <p>Atur jadwal kunjungan secara online sesuai jadwal praktik dokter, tanpa antre lama.</p>
               </div>
             </div>
 
@@ -400,9 +396,8 @@
                 <div class="feature-icon">
                   <i class="bi bi-people"></i>
                 </div>
-                <h3>Expert Team</h3>
-                <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium
-                  totam rem.</p>
+                <h3>Tim Dokter Gigi</h3>
+                <p>Ditangani oleh dokter gigi yang ramah dan siap menjelaskan setiap tindakan dengan jelas.</p>
               </div>
             </div>
 
@@ -415,19 +410,20 @@
 
             <div class="col-lg-8">
               <div class="contact-content" data-aos="fade-up" data-aos-delay="200">
-                <h2>Need Immediate Medical Assistance?</h2>
-                <p>Our emergency response team is available around the clock to provide immediate medical support when
-                  you need it most.</p>
+                <h2>Ada Pertanyaan Seputar Perawatan?</h2>
+                <p>Tim kami siap membantu menjawab pertanyaan Anda dan mengatur jadwal kunjungan yang
+                  paling sesuai.</p>
               </div>
             </div>
 
             <div class="col-lg-4">
               <div class="contact-actions" data-aos="fade-up" data-aos-delay="300">
-                <a href="tel:5551234567" class="emergency-call">
+                {{-- GANTI DENGAN NOMOR TELEPON KLINIK --}}
+                <a href="tel:+620000000000" class="emergency-call">
                   <i class="bi bi-telephone"></i>
-                  <span>(555) 123-4567</span>
+                  <span>0812-XXXX-XXXX</span>
                 </a>
-                <a href="{{ url('/contact') }}" class="contact-link">Find Location</a>
+                <a href="{{ url('/contact') }}" class="contact-link">Lokasi Klinik</a>
               </div>
             </div>
 

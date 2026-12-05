@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>@yield('title') - Clinic</title>
+  <title>@yield('title') - Klinik Gigi Ari Dental Care</title>
 
   <!-- Favicons -->
   <link href="{{ asset('assets-guest/img/favicon.png') }}" rel="icon">
@@ -27,6 +27,30 @@
 
   <!-- Main CSS File -->
   <link href="{{ asset('assets-guest/css/main.css') }}" rel="stylesheet">
+
+  <!-- Penyesuaian tampilan Ari Dental Care -->
+  <style>
+    /* Beri ruang di bawah header yang menempel di atas */
+    #hero {
+      padding-top: 150px;
+    }
+
+    /* Header lebih ramping supaya logo tidak mepet */
+    .header .branding {
+      min-height: 72px;
+    }
+
+    .header .logo img {
+      max-height: 48px;
+      width: auto;
+    }
+
+    @media (max-width: 991px) {
+      #hero {
+        padding-top: 120px;
+      }
+    }
+  </style>
 </head>
 
 <body class="@yield('body-class')">

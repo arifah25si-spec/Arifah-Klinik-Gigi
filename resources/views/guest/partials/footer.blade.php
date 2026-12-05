@@ -7,22 +7,26 @@
         <div class="col-lg-5">
           <div class="brand-section">
             <a href="{{ url('/') }}" class="logo d-flex align-items-center mb-4">
-              <span class="sitename">Clinic</span>
+              {{-- Kotak putih supaya logo JPG tetap terlihat jelas di footer berwarna gelap --}}
+              <img src="{{ asset('assets-guest/img/logo-ari-dental-care.jpg') }}"
+                   alt="Klinik Gigi Ari Dental Care"
+                   style="max-height: 64px; width: auto; background: #fff; padding: 6px 12px; border-radius: 8px;">
             </a>
-            <p class="brand-description">Klinik gigi dengan pelayanan profesional dan nyaman untuk seluruh keluarga.</p>
+            <p class="brand-description">Klinik Gigi Ari Dental Care, pelayanan gigi yang profesional dan nyaman untuk seluruh keluarga.</p>
 
             <div class="contact-info mt-5">
+              {{-- LENGKAPI ALAMAT, TELEPON, DAN EMAIL SESUAI DATA KLINIK --}}
               <div class="contact-item">
                 <i class="bi bi-geo-alt"></i>
                 <span>Pekanbaru, Riau</span>
               </div>
               <div class="contact-item">
                 <i class="bi bi-telephone"></i>
-                <span>+62 812 3456 7890</span>
+                <span>0812-XXXX-XXXX</span>
               </div>
               <div class="contact-item">
                 <i class="bi bi-envelope"></i>
-                <span>contact@example.com</span>
+                <span>email@klinikanda.com</span>
               </div>
             </div>
           </div>
@@ -35,9 +39,9 @@
                 <div class="nav-column">
                   <h6>Menu</h6>
                   <nav class="footer-nav">
-                    <a href="{{ url('/') }}">Home</a>
-                    <a href="{{ url('/contact') }}">Contact Us</a>
-                    <a href="{{ url('/auth') }}">Login</a>
+                    <a href="{{ url('/') }}">Beranda</a>
+                    <a href="{{ url('/contact') }}">Kontak</a>
+                    <a href="{{ url('/auth') }}">Masuk</a>
                   </nav>
                 </div>
               </div>
@@ -55,7 +59,7 @@
         <div class="row align-items-center">
           <div class="col-lg-6">
             <div class="copyright">
-              <p>© <span class="sitename">Clinic</span>. All rights reserved.</p>
+              <p>© {{ date('Y') }} <span class="sitename">Klinik Gigi Ari Dental Care</span>. Hak cipta dilindungi.</p>
             </div>
           </div>
           <div class="col-lg-6">

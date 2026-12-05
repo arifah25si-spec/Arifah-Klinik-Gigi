@@ -8,6 +8,7 @@ use App\Http\Controllers\JadwalController;
 use App\Http\Controllers\KategoriLayananController;
 use App\Http\Controllers\LayananController;
 use App\Http\Controllers\PasienController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -51,5 +52,20 @@ Route::middleware('checkislogin')->group(function () {
         Route::resource('user', UserController::class);
         Route::resource('kategori-layanan', KategoriLayananController::class)->except('show');
         Route::resource('jadwal', JadwalController::class)->except('show');
+    });
+    // Halaman yang wajib login
+    Route::middleware('checkislogin')->group(function () {
+        Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+        // Profil & foto profil (semua role)
+        Route::get('/profile', [ProfileController::class, 'show'])->name('profile.show');
+        Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
+        Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
+        Route::delete('/profile/picture', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+        // Khusus Admin
+        Route::middleware('checkrole:admin')->group(function () {
+            // ... (isi tetap sama)
+        });
     });
 });
