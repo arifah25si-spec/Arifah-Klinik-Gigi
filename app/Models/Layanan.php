@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
@@ -13,5 +12,9 @@ class Layanan extends Model
     public function kategori()
     {
         return $this->belongsTo(KategoriLayanan::class, 'kategori_layanan_id');
+    }
+    public function images()
+    {
+        return $this->hasMany(LayananImage::class);
     }
 }

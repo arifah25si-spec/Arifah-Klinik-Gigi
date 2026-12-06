@@ -1,4 +1,3 @@
-
 @extends('admin.layouts.app')
 
 @section('title', 'Data Layanan')
@@ -25,12 +24,13 @@
                             <thead>
                                 <tr>
                                     <th scope="col">#</th>
+                                    <th scope="col">Gambar</th>
                                     <th scope="col">Nama Layanan</th>
                                     <th scope="col">Kategori</th>
                                     <th scope="col">Deskripsi</th>
                                     <th scope="col">Tarif</th>
                                     <th scope="col">Durasi</th>
-                                    <th scope="col" class="text-end">Aksi</th>
+                                    <th scope="col" class="text-end text-nowrap">Aksi</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -38,12 +38,28 @@
                                 @forelse ($items as $row)
                                     <tr>
                                     <th scope="row">{{ $items->firstItem() + $loop->index }}</th>
+                                    <td>
+                                        {{-- Tampilkan sampai 3 gambar, sisanya ditulis "+N" --}}
+                                        @if ($row->images->isEmpty())
+                                            <span class="text-muted">-</span>
+                                        @else
+                                            <div class="d-flex align-items-center gap-1">
+                                                @foreach ($row->images->take(3) as $gambar)
+                                                    <img src="{{ asset('storage/' . $gambar->filename) }}" alt="Gambar layanan"
+                                                         style="width: 40px; height: 40px; object-fit: cover; border-radius: 6px;">
+                                                @endforeach
+                                                @if ($row->images->count() > 3)
+                                                    <small class="text-muted">+{{ $row->images->count() - 3 }}</small>
+                                                @endif
+                                            </div>
+                                        @endif
+                                    </td>
                                     <td>{{ $row->nama_layanan }}</td>
                                     <td>{{ $row->kategori->nama ?? '-' }}</td>
-                                    <td>{{ \Illuminate\Support\Str::limit($row->deskripsi, 40) }}</td>
-                                    <td>Rp {{ number_format($row->tarif, 0, ',', '.') }}</td>
-                                    <td>{{ $row->durasi_menit }} menit</td>
-                                    <td class="text-end">
+                                    <td>{{ \Illuminate\Support\Str::limit($row->deskripsi, 25) }}</td>
+                                    <td class="text-nowrap">Rp {{ number_format($row->tarif, 0, ',', '.') }}</td>
+                                    <td class="text-nowrap">{{ $row->durasi_menit }} menit</td>
+                                    <td class="text-end text-nowrap">
                                         {{-- start action --}}
                                         <a href="{{ route('layanan.edit', $row) }}" class="btn btn-sm btn-warning">Edit</a>
                                         <form action="{{ route('layanan.destroy', $row) }}" method="POST" class="d-inline"
@@ -57,7 +73,7 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="7" class="text-center">Belum ada data layanan.</td>
+                                        <td colspan="8" class="text-center">Belum ada data layanan.</td>
                                     </tr>
                                 @endforelse
                                 {{-- end data layanan --}}

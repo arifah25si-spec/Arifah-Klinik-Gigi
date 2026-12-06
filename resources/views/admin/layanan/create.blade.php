@@ -12,7 +12,8 @@
 
                     @include('admin.partials.alert')
 
-                    <form action="{{ route('layanan.store') }}" method="POST">
+                    {{-- enctype wajib ada supaya file gambar ikut terkirim --}}
+                    <form action="{{ route('layanan.store') }}" method="POST" enctype="multipart/form-data">
                         @include('admin.layanan._form')
                     </form>
                 </div>
