@@ -13,8 +13,13 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
-// Guest Routes
-Route::get('/', [GuestController::class, 'index'])->name('home');
+// Welcome bawaan Laravel 13
+Route::get('/', function () {
+    return view('welcome');
+})->name('welcome');
+
+// Guest Routes (landing klinik)
+Route::get('/guest', [GuestController::class, 'index'])->name('home');
 
 Route::get('/contact', function () {
     return view('guest.contact');
@@ -24,7 +29,7 @@ Route::get('/contact', function () {
 Route::get('/auth', [AuthController::class, 'index'])->name('login');
 Route::post('/auth', [AuthController::class, 'login'])->name('login.process');
 
-// Login dengan Google (Harus di luar middleware checkislogin)
+// Login dengan Google (harus di luar middleware checkislogin)
 Route::get('/auth/redirect-google', [AuthController::class, 'redirectToGoogle'])->name('redirect.google');
 Route::get('/google/callback', [AuthController::class, 'handleGoogleCallback'])->name('google.callback');
 
@@ -60,7 +65,6 @@ Route::middleware('checkislogin')->group(function () {
         Route::resource('kategori-layanan', KategoriLayananController::class)->except('show');
         Route::resource('jadwal', JadwalController::class)->except('show');
 
-        // Hapus satu gambar layanan (dipanggil dari form Edit Layanan)
         Route::delete('layanan-gambar/{gambar}', [LayananGambarController::class, 'destroy'])->name('layanan.gambar.destroy');
     });
 });
